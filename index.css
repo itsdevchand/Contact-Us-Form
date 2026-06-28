@@ -1,0 +1,164 @@
+/* Color System & Settings */
+:root {
+    --bg-surface: #ffffff;
+    --bg-body: #f4f5f6;
+    --text-primary: #111827;
+    --text-secondary: #4b5563;
+    --primary-color: #3b82f6; /* Modern Blue */
+    --primary-hover: #2563eb;
+    --border-color: #d1d5db;
+    --border-focus: #3b82f6;
+    --radius-md: 8px;
+    --radius-lg: 12px;
+    --transition: all 0.25s ease-in-out;
+}
+
+/* Global Styles */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: var(--bg-body);
+    color: var(--text-primary);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+/* Form Container Layout */
+.contact-container {
+    background-color: var(--bg-surface);
+    width: 100%;
+    max-width: 650px;
+    padding: 40px;
+    border-radius: var(--radius-lg);
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
+}
+
+/* Form Typography */
+.contact-header {
+    margin-bottom: 32px;
+    text-align: center;
+}
+
+.contact-header h2 {
+    font-size: 1.85rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 8px;
+}
+
+.contact-header p {
+    color: var(--text-secondary);
+    font-size: 1rem;
+}
+
+/* Form Architecture */
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.form-row {
+    display: flex;
+    gap: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    flex: 1;
+}
+
+/* Input & Textarea Elements */
+label {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+input[type="text"],
+input[type="email"],
+textarea {
+    width: 100%;
+    padding: 12px 16px;
+    font-size: 0.95rem;
+    color: var(--text-primary);
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    transition: var(--transition);
+    outline: none;
+}
+
+/* Specific Textarea Properties */
+textarea {
+    resize: vertical; /* Restricts horizontal resizing layout breaks */
+    font-family: inherit; /* Inherits system clean font structure */
+}
+
+/* Interaction States */
+input:focus,
+textarea:focus {
+    border-color: var(--border-focus);
+    box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.15);
+}
+
+/* Styled Submit Button */
+.submit-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 14px 28px;
+    font-size: 1rem;
+    font-weight: 600;
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: var(--transition);
+    align-self: flex-start; /* Keeps the button from taking full width on large viewports */
+}
+
+.submit-btn:hover {
+    background-color: var(--primary-hover);
+    transform: translateY(-1px);
+}
+
+.submit-btn:active {
+    transform: translateY(1px);
+}
+
+.btn-icon {
+    transition: var(--transition);
+}
+
+.submit-btn:hover .btn-icon {
+    transform: translate(2px, -2px);
+}
+
+/* Responsiveness Adaptations */
+@media (max-width: 580px) {
+    .contact-container {
+        padding: 24px;
+    }
+    
+    .form-row {
+        flex-direction: column;
+        gap: 20px;
+    }
+    
+    .submit-btn {
+        width: 100%; /* Spans full horizontal grid on small mobile panels */
+    }
+}
